@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionario de Investigación - EPJA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background: #f0f2f5;
+        }
+        .header {
+            background: #2c3e50;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .header img {
+            max-height: 60px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #4a148c; /* Tono morado de FAHUSAC */
+            border-bottom: 2px solid #4a148c;
+            padding-bottom: 10px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 1.8em;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+        }
+        .question {
+            margin-bottom: 25px;
+            background: #fafafa;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 5px solid #4a148c;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+            color: #34495e;
+        }
+        .options {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        .option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 5px;
+            cursor: pointer;
+        }
+        input[type="radio"] {
+            margin-bottom: 5px;
+        }
+        input[type="text"], select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #4a148c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        button:hover {
+            background: #380f6b;
+            transform: translateY(-2px);
+        }
+        .consent {
+            font-style: italic;
+            color: #555;
+            background-color: #e9ecef;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 5px solid #5499c7;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <img src="assets/img/USAC_Blanco.png" alt="Logo USAC">
+        <img src="assets/img/Fahusac_Logo2.png" alt="Logo Humanidades">
+    </header>
+    <div class="container">
+        <h1>Cuestionario: Necesidades y Desafíos en el Proceso de Aprendizaje</h1>
+
+        <div class="section">
+            <h2>Presentación Personal</h2>
+            <p>Estimado/a participante. Mi nombre es Vilma Bran y soy estudiante de la Maestría Educación de Personas Jóvenes y Adultos (EPJA). Me encuentro realizando una investigación sobre la educación de personas Jóvenes y Adultas con el objetivo de comprender mejor las necesidades y desafíos que enfrentan en su proceso de aprendizaje.</p>
+        </div>
+
+        <div class="section">
+            <h2>Objetivo de la Investigación</h2>
+            <p>El objetivo de esta investigación es identificar las necesidades y desafíos que enfrentan las personas jóvenes y adultas en su proceso de aprendizaje, con el fin de desarrollar estrategias y programas que promuevan la educación y el desarrollo personal.</p>
+        </div>
+
+        <div class="section">
+            <h2>Consentimiento Informado</h2>
+            <p class="consent">Al responder a este cuestionario, usted está aceptando participar en esta investigación y autorizando el uso de sus respuestas para fines de análisis y publicación. Sus respuestas serán tratadas de manera confidencial y anónima.</p>
+        </div>
+
+        <form id="questionnaireForm">
+            <div class="section" id="sociodemografica">
+                <h2>Sección 1: Información Sociodemográfica</h2>
+                <div class="question">
+                    <label for="edad">1. Edad:</label>
+                    <select id="edad" name="edad">
+                        <option value="">Seleccione una opción</option>
+                        <option value="menos_18">Menos de 18 años</option>
+                        <option value="18_24">18-24 años</option>
+                        <option value="25_34">25-34 años</option>
+                        <option value="35_44">35-44 años</option>
+                        <option value="45_54">45-54 años</option>
+                        <option value="55_mas">55 años o más</option>
+                    </select>
+                </div>
+                <div class="question">
+                    <label>2. Género:</label>
+                    <select id="genero" name="genero">
+                        <option value="">Seleccione una opción</option>
+                        <option value="femenino">Femenino</option>
+                        <option value="masculino">Masculino</option>
+                    </select>
+                </div>
+                <div class="question">
+                    <label>3. Nivel de educación:</label>
+                    <select id="educacion" name="educacion">
+                        <option value="">Seleccione una opción</option>
+                        <option value="primaria">Primaria</option>
+                        <option value="secundaria">Secundaria</option>
+                        <option value="bachillerato">Bachillerato</option>
+                        <option value="universidad">Universidad</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+                <div class="question">
+                    <label>4. Ocupación:</label>
+                    <select id="ocupacion" name="ocupacion">
+                        <option value="">Seleccione una opción</option>
+                        <option value="estudiante">Estudiante</option>
+                        <option value="trabajador">Trabajador/a</option>
+                        <option value="desempleado">Desempleado/a</option>
+                        <option value="jubilado">Jubilado/a</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+                <div class="question">
+                    <label>5. Lugar de residencia:</label>
+                    <select id="residencia" name="residencia">
+                        <option value="">Seleccione una opción</option>
+                        <option value="urbano">Urbano</option>
+                        <option value="rural">Rural</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="section" id="preguntas-investigacion">
+                <h2>Sección 2: Preguntas relacionadas a la educación</h2>
+                <p>Instrucciones: Por favor, seleccione la opción que mejor refleje su opinión o experiencia.</p>
+                
+                <!-- Preguntas 1-15 -->
+                <div class="question">
+                    <label>1. ¿Qué tan importante es para usted la educación en su vida?</label>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q1" value="1"><label>1 (Nada)</label></div>
+                        <div class="option"><input type="radio" name="q1" value="2"><label>2</label></div>
+                        <div class="option"><input type="radio" name="q1" value="3"><label>3 (Neutral)</label></div>
+                        <div class="option"><input type="radio" name="q1" value="4"><label>4</label></div>
+                        <div class="option"><input type="radio" name="q1" value="5"><label>5 (Extremadamente)</label></div>
+                    </div>
+                </div>
+                <div class="question">
+                    <label>2. ¿Qué tan satisfecho/a está con su experiencia educativa actual?</label>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q2" value="1"><label>1 (Muy insatisfecho/a)</label></div>
+                        <div class="option"><input type="radio" name="q2" value="2"><label>2</label></div>
+                        <div class="option"><input type="radio" name="q2" value="3"><label>3 (Neutral)</label></div>
+                        <div class="option"><input type="radio" name="q2" value="4"><label>4</label></div>
+                        <div class="option"><input type="radio" name="q2" value="5"><label>5 (Muy satisfecho/a)</label></div>
+                    </div>
+                </div>
+                <div class="question">
+                    <label>3. ¿Qué tan fácil es para usted acceder a recursos educativos (libros, tecnología, etc.)?</label>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q3" value="1"><label>1 (Muy difícil)</label></div>
+                        <div class="option"><input type="radio" name="q3" value="2"><label>2</label></div>
+                        <div class="option"><input type="radio" name="q3" value="3"><label>3 (Neutral)</label></div>
+                        <div class="option"><input type="radio" name="q3" value="4"><label>4</label></div>
+                        <div class="option"><input type="radio" name="q3" value="5"><label>5 (Muy fácil)</label></div>
+                    </div>
+                </div>
+                <div class="question">
+                    <label>4. ¿Qué tan importante es para usted la flexibilidad en los horarios de clase?</label>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q4" value="1"><label>1 (Nada)</label></div>
+                        <div class="option"><input type="radio" name="q4" value="2"><label>2</label></div>
+                        <div class="option"><input type="radio" name="q4" value="3"><label>3 (Neutral)</label></div>
+                        <div class="option"><input type="radio" name="q4" value="4"><label>4</label></div>
+                        <div class="option"><input type="radio" name="q4" value="5"><label>5 (Extremadamente)</label></div>
+                    </div>
+                </div>
+                <div class="question">
+                    <label>5. ¿Qué tan útil cree que es la educación para mejorar sus oportunidades laborales?</label>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q5" value="1"><label>1 (Nada útil)</label></div>
+                        <div class="option"><input type="radio" name="q5" value="2"><label>2</label></div>
+                        <div class="option"><input type="radio" name="q5" value="3"><label>3 (Neutral)</label></div>
+                        <div class="option"><input type="radio" name="q5" value="4"><label>4</label></div>
+                        <div class="option"><input type="radio" name="q5" value="5"><label>5 (Extremadamente útil)</label></div>
+                    </div>
+                </div>
+                <div class="question">
+                    <label>6. ¿Qué tan motivado/a está para continuar aprendiendo y mejorando sus habilidades?</label>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q6" value="1"><label>1 (Nada motivado/a)</label></div>
+                        <div class="option"><input type="radio" name="q6" value="2"><label>2</label></div>
+                        <div class="option"><input type="radio" name="q6" value="3"><label>3 (Neutral)</label></div>
+                        <div class="option"><input type="radio" name="q6" value="4"><label>4</label></div>
+                        <div class="option"><input type="radio" name="q6" value="5"><label>5 (Extremadamente motivado/a)</label></div>
+                    </div>
+                </div>
+                <div class="question">
+                    <label>7. ¿Qué tan importante es para usted la retroalimentación y el apoyo de los docentes?</label>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q7" value="1"><label>1 (Nada)</label></div>
+                        <div class="option"><input type="radio" name="q7" value="2"><label>2</label></div>
+                        <div class="option"><input type="radio" name="q7" value="3"><label>3 (Neutral)</label></div>
+                        <div class="option"><input type="radio" name="q7" value="4"><label>4</label></div>
+                        <div class="option"><input type="radio" name="q7" value="5"><label>5 (Extremadamente)</label></div>
+                    </div>
+                </div>
+                <div class="question">
+                    <label>8. ¿Qué tan satisfecho/a está con la calidad de la educación que recibe?</label>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q8" value="1"><label>1 (Muy insatisfecho/a)</label></div>
+                        <div class="option"><input type="radio" name="q8" value="2"><label>2</label></div>
+                        <div class="option"><input type="radio" name="q8" value="3"><label>3 (Neutral)</label></div>
+                        <div class="option"><input type="radio" name="q8" value="4"><label>4</label></div>
+                        <div class="option"><input type="radio" name="q8" value="5"><label>5 (Muy satisfecho/a)</label></div>
+                    </div>
+                </div>
+                <div class="question">
+                    <label>9. ¿Qué tan fácil es para usted equilibrar sus responsabilidades personales y académicas?</label>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q9" value="1"><label>1 (Muy difícil)</label></div>
+                        <div class="option"><input type="radio" name="q9" value="2"><label>2</label></div>
+                        <div class="option"><input type="radio" name="q9" value="3"><label>3 (Neutral)</label></div>
+                        <div class="option"><input type="radio" name="q9" value="4"><label>4</label></div>
+                        <div class="option"><input type="radio" name="q9" value="5"><label>5 (Muy fácil)</label></div>
+                    </div>
+                </div>
+                <div class="question">
+                    <label>10. ¿Qué tan importante es para usted la oportunidad de aplicar sus habilidades y conocimientos en un entorno práctico?</label>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q10" value="1"><label>1 (Nada)</label></div>
+                        <div class="option"><input type="radio" name="q10" value="2"><label>2</label></div>
+                        <div class="option"><input type="radio" name="q10" value="3"><label>3 (Neutral)</label></div>
+                        <div class="option"><input type="radio" name="q10" value="4"><label>4</label></div>
+                        <div class="option"><input type="radio" name="q10" value="5"><label>5 (Extremadamente)</label></div>
+                    </div>
+                </div>
+                <div class="question">
+                    <label>11. ¿Qué tan satisfecho/a está con el apoyo que recibe de sus compañeros de clase?</label>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q11" value="1"><label>1 (Muy insatisfecho/a)</label></div>
+                        <div class="option"><input type="radio" name="q11" value="2"><label>2</label></div>
+                        <div class="option"><input type="radio" name="q11" value="3"><label>3 (Neutral)</label></div>
+                        <div class="option"><input type="radio" name="q11" value="4"><label>4</label></div>
+                        <div class="option"><input type="radio" name="q11" value="5"><label>5 (Muy satisfecho/a)</label></div>
+                    </div>
+                </div>
+                <div class="question">
+                    <label>12. ¿Qué tan fácil es para usted acceder a recursos tecnológicos (computadoras, internet, etc.)?</label>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q12" value="1"><label>1 (Muy difícil)</label></div>
+                        <div class="option"><input type="radio" name="q12" value="2"><label>2</label></div>
+                        <div class="option"><input type="radio" name="q12" value="3"><label>3 (Neutral)</label></div>
+                        <div class="option"><input type="radio" name="q12" value="4"><label>4</label></div>
+                        <div class="option"><input type="radio" name_q12" value="5"><label>5 (Muy fácil)</label></div>
+                    </div>
+                </div>
+                <div class="question">
+                    <label>13. ¿Qué tan importante es para usted la flexibilidad en la modalidad de estudio (en línea, presencial, etc.)?</label>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q13" value="1"><label>1 (Nada)</label></div>
+                        <div class="option"><input type="radio" name="q13" value="2"><label>2</label></div>
+                        <div class="option"><input type="radio" name="q13" value="3"><label>3 (Neutral)</label></div>
+                        <div class="option"><input type="radio" name="q13" value="4"><label>4</label></div>
+                        <div class="option"><input type="radio" name="q13" value="5"><label>5 (Extremadamente)</label></div>
+                    </div>
+                </div>
+                <div class="question">
+                    <label>14. ¿Qué tan útil cree que es la educación para mejorar su calidad de vida?</label>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q14" value="1"><label>1 (Nada útil)</label></div>
+                        <div class="option"><input type="radio" name="q14" value="2"><label>2</label></div>
+                        <div class="option"><input type="radio" name="q14" value="3"><label>3 (Neutral)</label></div>
+                        <div class="option"><input type="radio" name="q14" value="4"><label>4</label></div>
+                        <div class="option"><input type="radio" name="q14" value="5"><label>5 (Extremadamente útil)</label></div>
+                    </div>
+                </div>
+                <div class="question">
+                    <label>15. ¿Qué tan motivado/a está para superar los desafíos y obstáculos en su proceso de aprendizaje?</label>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q15" value="1"><label>1 (Nada motivado/a)</label></div>
+                        <div class.option"><input type="radio" name="q15" value="2"><label>2</label></div>
+                        <div class="option"><input type="radio" name="q15" value="3"><label>3 (Neutral)</label></div>
+                        <div class="option"><input type="radio" name="q15" value="4"><label>4</label></div>
+                        <div class="option"><input type="radio" name="q15" value="5"><label>5 (Extremadamente motivado/a)</label></div>
+                    </div>
+                </div>
+            </div>
+            <button type="submit">Enviar Respuestas</button>
+        </form>
+        <div id="thankYouMessage" style="display:none; text-align:center; margin-top:20px; padding:20px; background-color:#d4edda; color:#155724; border:1px solid #c3e6cb; border-radius:5px;">
+            <h2>¡Gracias por su participación!</h2>
+            <p>Sus respuestas han sido registradas. Su contribución es muy valiosa para esta investigación.</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('questionnaireForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            // Aquí se podría agregar la lógica para enviar los datos a un servidor o a Firebase.
+            // Por ahora, solo ocultamos el formulario y mostramos el mensaje de agradecimiento.
+            document.getElementById('questionnaireForm').style.display = 'none';
+            document.getElementById('thankYouMessage').style.display = 'block';
+            window.scrollTo(0, 0);
+        });
+    </script>
+</body>
+</html>
